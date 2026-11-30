@@ -275,3 +275,14 @@ nav { background:rgba(7,10,18,.72); }
 .deploy-scroll.on .deploy-dots { display:flex; }
 .deploy-dots i { height:3px; flex:1; border-radius:3px; background:rgba(122,162,255,.14); overflow:hidden; }
 .deploy-dots i b { display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#7aa2ff,#b79cff); }
+
+/* Round profile photo */
+@keyframes float { 50% { transform:translateY(-10px); } }
+.hero-photo { transform:none; border:0; background:none; box-shadow:none; padding:0; display:flex; flex-direction:column; align-items:center; gap:1.1rem; }
+.hero-photo img { width:min(380px,100%); height:auto; min-height:0; aspect-ratio:1/1; border-radius:50%; object-fit:cover; object-position:center 15%; border:3px solid rgba(122,162,255,.55); padding:6px; background:linear-gradient(145deg,rgba(122,162,255,.3),rgba(157,123,255,.25)); box-shadow:0 0 0 10px rgba(122,162,255,.07), 0 0 70px rgba(122,162,255,.35), 0 0 130px rgba(157,123,255,.18); }
+.hero-photo div { width:min(380px,100%); justify-content:center; gap:1.25rem; flex-wrap:wrap; padding:0; }
+@media (max-width:800px) {
+  .hero-photo { display:flex !important; order:-1; margin-bottom:.5rem; animation:none; }
+  .hero-photo img { width:200px; }
+  .hero-photo div { display:none; }
+}
