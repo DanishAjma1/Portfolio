@@ -113,6 +113,26 @@
     }));
   }
 
+  function initDeployScroll() {
+    const outer = $("#deploy-scroll"); if (!outer) return;
+    const tabs = $$("[data-deploy]"), panels = $$("[data-deploy-panel]"), bars = $$(".deploy-dots b", outer);
+    let cur = 0;
+    const show = (n) => { if (n === cur) return; cur = n;
+      tabs.forEach((x, i) => x.classList.toggle("active", i === n));
+      panels.forEach((p, i) => { p.hidden = i !== n; if (i === n) { p.classList.remove("in-tab"); void p.offsetWidth; p.classList.add("in-tab"); } }); };
+    const on = () => innerWidth > 900 && innerHeight >= 600 && !reduced;
+    function update() {
+      const enabled = on(); outer.classList.toggle("on", enabled); if (!enabled) return;
+      const r = outer.getBoundingClientRect(), total = r.height - innerHeight + 84;
+      const p = Math.min(0.999, Math.max(0, (-r.top + 84) / Math.max(total, 1)));
+      const idx = Math.floor(p * tabs.length);
+      if (p > 0 || r.top < 0) show(idx);
+      bars.forEach((b, i) => (b.style.transform = `scaleX(${Math.min(1, Math.max(0, p * tabs.length - i))})`));
+    }
+    addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    addEventListener("resize", update); update();
+  }
+
   function initPipeline() {
     const stages = $$("#pipeline .stage"); if (!stages.length) return;
     let i = 0, timer = null;
@@ -254,6 +274,6 @@
   }
 
   window.initEnhancements = function () {
-    initScroll(); initCounters(); initSpotlight(); initHeroCanvas(); initProjects(); initTabs(); initPipeline(); initSimulator(); initReveal(); initBubbles(); initHStory();
+    initScroll(); initCounters(); initSpotlight(); initHeroCanvas(); initProjects(); initTabs(); initPipeline(); initSimulator(); initReveal(); initBubbles(); initHStory(); initDeployScroll();
   };
 })();
