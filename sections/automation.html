@@ -1,0 +1,68 @@
+<section id="automation" class="sec">
+  <div class="wrap">
+    <p class="sec-label reveal">// AUTOMATED WORKFLOWS &amp; DEPLOYMENTS</p>
+    <h2 class="sec-title reveal">From Commit to Production, Automatically</h2>
+    <p class="sec-lead reveal">
+      Every change travels through an automated pipeline, and every deployment
+      target, whether a managed cloud or a self-managed VPS, is reproducible,
+      monitored and recoverable.
+    </p>
+
+    <div class="pipeline reveal" id="pipeline" aria-label="CI/CD pipeline stages">
+      <div class="stage"><span>01</span><b>Push</b><small>GitHub branch / PR</small></div>
+      <div class="stage"><span>02</span><b>Lint &amp; Test</b><small>Jest · Playwright</small></div>
+      <div class="stage"><span>03</span><b>Build</b><small>Docker multi-stage</small></div>
+      <div class="stage"><span>04</span><b>Ship</b><small>Registry → server</small></div>
+      <div class="stage"><span>05</span><b>Release</b><small>Zero-downtime swap</small></div>
+      <div class="stage"><span>06</span><b>Verify</b><small>Health checks · rollback</small></div>
+    </div>
+
+    <div class="tabbar reveal" role="tablist">
+      <button class="tab active" data-deploy="0" role="tab">VPS &amp; Self-Hosted</button>
+      <button class="tab" data-deploy="1" role="tab">Cloud Platforms</button>
+      <button class="tab" data-deploy="2" role="tab">Workflow Automation</button>
+    </div>
+
+    <div class="deploy-panel card reveal" data-deploy-panel="0">
+      <div class="deploy-split">
+        <div>
+          <h3>Linux VPS Deployments</h3>
+          <p>Production apps provisioned and hardened on Ubuntu VPS servers, built to be cost-effective for small and local businesses.</p>
+          <ul class="check">
+            <li>Nginx reverse proxy with Let's Encrypt SSL and rate limiting</li>
+            <li>Docker / Docker Compose stacks with PM2 process supervision</li>
+            <li>SSH key auth, UFW firewall and least-privilege service users</li>
+            <li>GitHub Actions deploy over SSH with automated rollback</li>
+            <li>Automated database backups, log rotation and uptime monitoring</li>
+          </ul>
+        </div>
+        <pre class="terminal" aria-label="Sample deploy output"><code><span class="c">$</span> git push origin main
+<span class="g">✓</span> tests passed <span class="m">(42/42)</span>
+<span class="g">✓</span> image built  <span class="m">app:3f9c1a2</span>
+<span class="g">✓</span> pushed to registry
+<span class="c">$</span> ssh deploy@vps "docker compose up -d"
+<span class="g">✓</span> new container healthy
+<span class="g">✓</span> nginx reloaded, 0 dropped requests
+<span class="y">▲</span> deployed in 94s</code></pre>
+      </div>
+    </div>
+
+    <div class="deploy-panel card reveal" data-deploy-panel="1" hidden>
+      <div class="cloud-grid">
+        <div><h3>AWS</h3><p>EC2 for services, S3 for assets and uploads, Lambda for event-driven tasks. LocalStack for local cloud testing.</p></div>
+        <div><h3>Vercel</h3><p>Next.js frontends with preview deployments per pull request and environment-scoped configuration.</p></div>
+        <div><h3>Railway</h3><p>Managed Node.js services, workers and Redis/PostgreSQL add-ons for quick, reliable backends.</p></div>
+        <div><h3>Containers</h3><p>Slim multi-stage Docker images, health checks and environment parity from laptop to production.</p></div>
+      </div>
+    </div>
+
+    <div class="deploy-panel card reveal" data-deploy-panel="2" hidden>
+      <div class="cloud-grid">
+        <div><h3>Event &amp; Webhook Flows</h3><p>Stripe subscription lifecycle, payment and booking webhooks processed through queues with idempotency keys.</p></div>
+        <div><h3>Reminders &amp; Notifications</h3><p>Scheduled SendGrid email and in-app alerts for appointments, renewals and follow-ups, with retry on failure.</p></div>
+        <div><h3>AI Reporting Pipelines</h3><p>OpenAI, Gemini and Google Ads data pulled, summarised and delivered automatically, replacing manual reporting.</p></div>
+        <div><h3>Ops Automation</h3><p>Lead intake, assignment, invoicing and status updates triggered by events instead of spreadsheets.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

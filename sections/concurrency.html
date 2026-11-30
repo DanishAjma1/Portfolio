@@ -1,0 +1,87 @@
+<section id="concurrency" class="sec shaded">
+  <div class="wrap">
+    <p class="sec-label reveal">// CONCURRENCY &amp; BACKGROUND PROCESSING</p>
+    <h2 class="sec-title reveal">Keeping the Event Loop Free</h2>
+    <p class="sec-lead reveal">
+      Heavy work never blocks a request. I move CPU-bound tasks to
+      <strong>Node.js worker threads</strong>, push I/O-bound and scheduled work
+      to <strong>BullMQ background queues</strong>, and scale across cores with
+      process managers, so APIs stay fast under load.
+    </p>
+
+    <div class="sim reveal" id="queue-sim" aria-label="Interactive background queue simulator">
+      <div class="sim-bar">
+        <div class="sim-title"><i></i> live queue simulator <small>producer → Redis queue → worker pool</small></div>
+        <div class="sim-controls">
+          <button class="sim-btn" data-sim="add">+ Enqueue 5 jobs</button>
+          <button class="sim-btn" data-sim="burst">⚡ Burst 20</button>
+          <label class="sim-range">Workers
+            <input type="range" min="1" max="8" value="3" data-sim="workers" aria-label="Number of workers" />
+            <output data-sim-out="workers">3</output>
+          </label>
+          <label class="sim-check"><input type="checkbox" data-sim="fail" /> Inject failures</label>
+        </div>
+      </div>
+      <div class="sim-board">
+        <div class="sim-col">
+          <h4>Waiting <b data-sim-out="waiting">0</b></h4>
+          <div class="sim-chips" data-sim-view="waiting"></div>
+        </div>
+        <div class="sim-arrow" aria-hidden="true">➜</div>
+        <div class="sim-col sim-workers">
+          <h4>Active workers <b data-sim-out="active">0</b></h4>
+          <div class="sim-worker-grid" data-sim-view="workers"></div>
+        </div>
+        <div class="sim-arrow" aria-hidden="true">➜</div>
+        <div class="sim-col">
+          <h4>Results</h4>
+          <ul class="sim-stats">
+            <li><span class="dot ok"></span>Completed <b data-sim-out="done">0</b></li>
+            <li><span class="dot warn"></span>Delayed retry <b data-sim-out="delayed">0</b></li>
+            <li><span class="dot bad"></span>Dead-letter <b data-sim-out="dead">0</b></li>
+          </ul>
+          <p class="sim-note">Failures retry with exponential backoff, then land in a dead-letter queue.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature card reveal">
+        <span class="feature-icon">🧵</span>
+        <h3>Worker Threads</h3>
+        <p>CPU-bound work (report generation, data transforms, parsing, hashing) runs in a <code>worker_threads</code> pool so the main event loop keeps serving requests.</p>
+        <ul class="chips"><li>worker_threads</li><li>thread pool</li><li>message passing</li></ul>
+      </article>
+      <article class="feature card reveal">
+        <span class="feature-icon">📬</span>
+        <h3>Background Queues</h3>
+        <p>BullMQ on Redis for emails, notifications, webhooks and AI pipelines, with retries, exponential backoff, rate limiting, dead-letter handling and idempotent jobs.</p>
+        <ul class="chips"><li>BullMQ</li><li>Redis</li><li>retries</li><li>DLQ</li></ul>
+      </article>
+      <article class="feature card reveal">
+        <span class="feature-icon">⏱️</span>
+        <h3>Scheduled &amp; Repeatable Jobs</h3>
+        <p>Cron-style repeatable jobs for reminders, billing cycles, cleanup and nightly reporting, safe to run across multiple instances without duplicates.</p>
+        <ul class="chips"><li>cron</li><li>repeatable jobs</li><li>locks</li></ul>
+      </article>
+      <article class="feature card reveal">
+        <span class="feature-icon">🧬</span>
+        <h3>Multi-Core Scaling</h3>
+        <p>PM2 cluster mode and Docker replicas behind Nginx use every core, with graceful shutdown so in-flight jobs finish before a release swaps processes.</p>
+        <ul class="chips"><li>PM2 cluster</li><li>Nginx</li><li>graceful shutdown</li></ul>
+      </article>
+      <article class="feature card reveal">
+        <span class="feature-icon">☕</span>
+        <h3>JVM Concurrency</h3>
+        <p>Spring Boot services use async execution and tuned thread pools to keep controllers responsive while slower integrations run off the request thread.</p>
+        <ul class="chips"><li>Spring Boot</li><li>async executors</li><li>thread pools</li></ul>
+      </article>
+      <article class="feature card reveal">
+        <span class="feature-icon">📡</span>
+        <h3>Real-Time &amp; Async I/O</h3>
+        <p>WebSocket / Socket.io rooms with Redis Pub/Sub fan-out, streaming responses and parallel non-blocking I/O with <code>Promise.all</code> and backpressure-aware streams.</p>
+        <ul class="chips"><li>Socket.io</li><li>Pub/Sub</li><li>streams</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
