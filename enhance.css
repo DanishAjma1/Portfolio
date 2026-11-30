@@ -197,9 +197,9 @@ body { background:#070a12; background-image:radial-gradient(1200px 600px at 12% 
 .shaded { background:linear-gradient(180deg,rgba(13,18,32,.55),rgba(13,18,32,.35)); }
 
 /* Glow */
-.sec-title { filter:drop-shadow(0 0 18px rgba(122,162,255,.28)); background:linear-gradient(180deg,#fff,#c7d6ff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.sec-title { color:#ffffff; text-shadow:0 0 26px rgba(122,162,255,.45), 0 2px 0 rgba(0,0,0,.25); }
 .sec-label { text-shadow:0 0 14px rgba(122,162,255,.55); }
-.hero-copy h1 span { background:linear-gradient(90deg,#7aa2ff,#b79cff 60%,#7aa2ff); background-size:200% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:sheen 6s linear infinite; filter:drop-shadow(0 0 18px rgba(122,162,255,.45)); }
+.hero-copy h1 span { color:#9db8ff; text-shadow:0 0 28px rgba(122,162,255,.6); }
 @keyframes sheen { to { background-position:200% center; } }
 .primary-btn { background:linear-gradient(135deg,#7aa2ff,#9d7bff); color:#070a12; box-shadow:0 0 28px rgba(122,162,255,.4); }
 .primary-btn:hover { box-shadow:0 0 44px rgba(157,123,255,.6); }
