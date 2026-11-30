@@ -3,22 +3,29 @@ const sectionFiles = [
   "hero",
   "tech-stack",
   "projects",
+  "concurrency",
+  "automation",
   "architecture",
   "experience",
   "contact",
 ];
 
 async function loadSections() {
-  for (const name of sectionFiles) {
-    const slot = document.querySelector(`[data-section="${name}"]`);
-    const response = await fetch(`sections/${name}.html`);
-    if (!response.ok) throw new Error(`Could not load sections/${name}.html`);
-    slot.outerHTML = await response.text();
-  }
+  const html = await Promise.all(
+    sectionFiles.map(async (name) => {
+      const response = await fetch(`sections/${name}.html`);
+      if (!response.ok) throw new Error(`Could not load sections/${name}.html`);
+      return response.text();
+    }),
+  );
+  sectionFiles.forEach((name, i) => {
+    document.querySelector(`[data-section="${name}"]`).outerHTML = html[i];
+  });
   startHeroTypewriter();
   setupResponsiveNav();
   setupTechFilters();
   setupArchitectureTabs();
+  if (window.initEnhancements) window.initEnhancements();
 }
 
 function setupArchitectureTabs() {
@@ -99,9 +106,12 @@ function startHeroTypewriter() {
     ["Scalable Microservices"],
     ["High-Throughput APIs"],
     ["Optimized Databases & Caching"],
-    ["Node.js & Spring Boot Engineering"],
+    ["JavaScript & Node.js Engineering"],
     ["Enterprise Applications"],
-    ["Cloud Deployments & CI/CD"],
+    ["Cloud & VPS Deployments"],
+    ["Worker Threads & Background Queues"],
+    ["Automated CI/CD Workflows"],
+    ["Business Workflow Automation"],
   ];
   let item = 0;
   let letter = 0;
