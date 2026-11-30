@@ -3,7 +3,6 @@ const sectionFiles = [
   "hero",
   "tech-stack",
   "projects",
-  "business",
   "concurrency",
   "automation",
   "architecture",
@@ -107,12 +106,12 @@ function startHeroTypewriter() {
     ["Scalable Microservices"],
     ["High-Throughput APIs"],
     ["Optimized Databases & Caching"],
-    ["Node.js & Spring Boot Engineering"],
+    ["JavaScript & Node.js Engineering"],
     ["Enterprise Applications"],
     ["Cloud & VPS Deployments"],
     ["Worker Threads & Background Queues"],
     ["Automated CI/CD Workflows"],
-    ["Local Business Automation"],
+    ["Business Workflow Automation"],
   ];
   let item = 0;
   let letter = 0;

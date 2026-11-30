@@ -5,10 +5,11 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   function initReveal() {
-    const targets = $$(".sec-label,.sec-title,.card,.stack-card,.timeline .card,.hero-stats,.contact-inner > *,.tech-filters,.tabbar");
+    $$(".orb-cloud, .bubble-row").forEach((g) => $$(".orb,.bubble", g).forEach((b, i) => { b.classList.add("pop"); b.style.setProperty("--d", i * 0.07 + "s"); b.style.setProperty("--b", (i % 5) * 0.6 + "s"); b.style.setProperty("--bd", 6 + (i % 4) + "s"); b.addEventListener("animationend", (e) => { if (e.animationName === "bubblePop") b.classList.add("floaty"); }); }));
+    const targets = $$(".sec-label,.sec-title,.card,.skill-primary,.orb,.bubble,.timeline .card,.hero-stats,.contact-inner > *,.tabbar");
     targets.forEach((el, i) => {
       if (!el.classList.contains("reveal")) el.classList.add("reveal");
-      el.style.setProperty("--d", `${(i % 4) * 0.08}s`);
+      if (!el.classList.contains("pop")) el.style.setProperty("--d", `${(i % 4) * 0.08}s`);
     });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -55,7 +56,7 @@
 
   function initSpotlight() {
     document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest && e.target.closest(".card,.stack-card");
+      const card = e.target.closest && e.target.closest(".card");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", e.clientX - r.left + "px");
@@ -78,10 +79,10 @@
         pts.forEach((p, i) => {
           p.x += p.vx; p.y += p.vy;
           if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
-          ctx.fillStyle = "rgba(0,240,255,.7)"; ctx.fillRect(p.x, p.y, 2, 2);
+          ctx.fillStyle = "rgba(122,162,255,.7)"; ctx.fillRect(p.x, p.y, 2, 2);
           for (let j = i + 1; j < pts.length; j++) {
             const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < 120) { ctx.strokeStyle = `rgba(0,240,255,${(1 - d / 120) * .18})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            if (d < 120) { ctx.strokeStyle = `rgba(122,162,255,${(1 - d / 120) * .18})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
           }
         });
       }
@@ -175,7 +176,84 @@
     }, 120);
   }
 
+  function initBubbles() {
+    if (reduced) return;
+    const amb = document.createElement("div"); amb.id = "ambient"; amb.innerHTML = "<i></i><i></i><i></i>";
+    const cv = document.createElement("canvas"); cv.id = "bubbles";
+    document.body.prepend(cv); document.body.prepend(amb);
+    const ctx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    let w, h, list = [], lastY = scrollY, vel = 0;
+    const make = (fromBottom) => { const depth = 0.3 + Math.random() * 0.7; return { x: Math.random() * w, y: fromBottom ? h + 80 : Math.random() * h, r: 8 + Math.random() * 46 * depth, d: depth, vy: 0.12 + Math.random() * 0.4, ph: Math.random() * 6.28, life: 1 }; };
+    const size = () => { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.max(10, Math.min(26, Math.floor(w / 60))); list = Array.from({ length: n }, () => make(false)); };
+    size(); addEventListener("resize", size);
+    (function frame(t) {
+      if (!document.hidden) {
+        const y = scrollY; vel += ((y - lastY) - vel) * 0.18; lastY = y;
+        if (Math.abs(vel) > 14 && list.length < 44 && Math.random() < 0.5) list.push(make(vel > 0));
+        ctx.clearRect(0, 0, w, h);
+        for (let i = list.length - 1; i >= 0; i--) {
+          const b = list[i];
+          b.y -= b.vy * (0.6 + b.d) + vel * b.d * 0.55; b.x += Math.sin(t / 1800 + b.ph) * 0.3;
+          if (b.y < -90 || b.y > h + 140) { if (list.length > 26 || Math.abs(vel) > 14) { list.splice(i, 1); continue; } b.y = vel > 0 ? h + 80 : -80; b.x = Math.random() * w; }
+          const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
+          g.addColorStop(0, `rgba(190,210,255,${0.16 * b.d})`); g.addColorStop(0.7, `rgba(122,162,255,${0.05 * b.d})`); g.addColorStop(1, `rgba(157,123,255,${0.12 * b.d})`);
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fillStyle = g; ctx.fill();
+          ctx.lineWidth = 1; ctx.strokeStyle = `rgba(165,191,255,${0.28 * b.d})`; ctx.stroke();
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.72, 3.6, 4.5); ctx.strokeStyle = `rgba(255,255,255,${0.35 * b.d})`; ctx.stroke();
+        }
+      }
+      requestAnimationFrame(frame);
+    })(0);
+  }
+
+  function initHStory() {
+    const sec = $("#projects"), grid = $(".project-grid", sec || document), wrap = sec && $(".wrap", sec);
+    if (!sec || !grid || !wrap) return;
+    const outer = document.createElement("div"), sticky = document.createElement("div");
+    outer.className = "hs-outer"; sticky.className = "hs-sticky";
+    sec.insertBefore(outer, wrap); outer.append(sticky); sticky.append(wrap);
+    const prog = document.createElement("div"); prog.className = "hs-progress";
+    prog.innerHTML = '<span>scroll to travel</span><span class="track"><i class="fill"></i></span><b>01 / 00</b>';
+    wrap.append(prog);
+    const fill = $(".fill", prog), count = $("b", prog), cards = $$(".project-card", grid), hint = $(".projects-hint", wrap);
+    const hintText = hint && hint.textContent;
+    let on = false, travel = 0;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    function measure() {
+      const want = innerWidth > 900 && innerHeight >= 600 && !reduced;
+      if (want !== on) {
+        on = want; sec.classList.toggle("pinned", on);
+        if (hint) hint.textContent = on ? "↓ keep scrolling, the work moves sideways" : hintText;
+        if (!on) { outer.style.height = ""; grid.style.transform = ""; cards.forEach((c) => { c.style.transform = ""; c.style.opacity = ""; }); }
+      }
+      if (!on) return;
+      const left = wrap.getBoundingClientRect().left + 24;
+      grid.style.paddingLeft = "0"; grid.style.marginLeft = "0";
+      travel = Math.max(0, grid.scrollWidth - innerWidth + left + 48);
+      outer.style.height = travel + innerHeight + "px";
+      update();
+    }
+    function update() {
+      if (!on) return;
+      const top = outer.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, -top / (travel || 1)));
+      grid.style.transform = `translate3d(${-p * travel}px,0,0)`;
+      fill.style.transform = `scaleX(${p})`;
+      const mid = innerWidth / 2; let best = 0, bd = 1e9;
+      cards.forEach((c, i) => {
+        const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid), k = Math.min(1, d / (innerWidth * 0.7));
+        c.style.transform = `scale(${1 - ease(k) * 0.1})`; c.style.opacity = String(1 - ease(k) * 0.55);
+        if (d < bd) { bd = d; best = i; }
+      });
+      count.textContent = String(best + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+    }
+    addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    addEventListener("resize", measure);
+    addEventListener("load", measure);
+    measure(); setTimeout(measure, 600);
+  }
+
   window.initEnhancements = function () {
-    initScroll(); initCounters(); initSpotlight(); initHeroCanvas(); initProjects(); initTabs(); initPipeline(); initSimulator(); initReveal();
+    initScroll(); initCounters(); initSpotlight(); initHeroCanvas(); initProjects(); initTabs(); initPipeline(); initSimulator(); initReveal(); initBubbles(); initHStory();
   };
 })();
